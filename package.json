@@ -1,0 +1,36 @@
+{
+  "name": "blue-book",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "workspaces": [
+    "packages/shared",
+    "apps/server",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,magenta \"npm:dev:server\" \"npm:dev:web\"",
+    "dev:server": "tsx watch apps/server/src/index.ts",
+    "dev:web": "vite --config apps/web/vite.config.ts",
+    "build": "npm run typecheck && vite build --config apps/web/vite.config.ts && node scripts/build-worker.mjs",
+    "build:web": "vite build --config apps/web/vite.config.ts",
+    "build:worker": "node scripts/build-worker.mjs",
+    "start": "NODE_ENV=production tsx apps/server/src/index.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "seed": "tsx apps/server/src/seed.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.1",
+    "@types/libsodium-wrappers-sumo": "^0.7.8",
+    "@types/node": "^22.10.5",
+    "concurrently": "^9.1.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "dependencies": {
+    "libsodium-wrappers-sumo": "^0.7.15"
+  }
+}

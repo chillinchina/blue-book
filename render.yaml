@@ -1,0 +1,47 @@
+# Render Blueprint for Blue Book.
+# Push this repository to GitHub or GitLab, then choose New > Blueprint in the
+# Render Dashboard and select the repository. Render creates one Node web
+# service with a persistent disk for the SQLite database and uploads.
+#
+# After the first deploy, open the service URL. The app creates its SQLite
+# schema on first start. Back up the disk and DATA_ENCRYPTION_KEY separately;
+# without the key, encrypted notes and account data cannot be recovered.
+services:
+  - type: web
+    name: blue-book
+    runtime: node
+    region: oregon
+    plan: standard # 2 GB RAM; the Vite production build needs about 1 GB
+    # Render runs the build with NODE_ENV=production, so ask npm to install
+    # devDependencies too: tsc, vite, and tsx are needed by build and start.
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1 # same version the app was built and tested with
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: DATA_ENCRYPTION_KEY
+        generateValue: true # 32 random bytes (base64); copy it to a secret manager
+      # Leave AI_PROVIDER unset: Blue Book auto-selects Gemini when GEMINI_API_KEY
+      # is set, then NVIDIA when NVIDIA_API_KEY is set, then OpenAI when
+      # OPENAI_API_KEY is set, then the keyless Free AI provider when no key
+      # exists. Free AI calls public keyless gateways (Free.ai with Kilo AI
+      # Gateway as backup, and Kilo for audio) with no key; set FREE_AI_URL=""
+      # to turn it off. Set
+      # AI_PROVIDER=mock to force offline mode, or AI_PROVIDER=free/nvidia/gemini/openai
+      # to force a provider.
+      - key: GEMINI_API_KEY
+        sync: false # optional: paste a free Google AI Studio key during Blueprint setup
+      - key: NVIDIA_API_KEY
+        sync: false # optional: free key from https://build.nvidia.com/settings/api-keys (Nemotron 3)
+      - key: RESEND_API_KEY
+        sync: false # optional: send verification and password-reset emails (https://resend.com); leave empty to skip delivery
+    disk:
+      name: bluebook-data
+      mountPath: /var/data
+      sizeGB: 1

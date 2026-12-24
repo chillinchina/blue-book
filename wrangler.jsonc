@@ -1,0 +1,27 @@
+{
+  // Local testing config for the Cloudflare Worker that runs Blue Book on Freebuff Sites.
+  // Build the Worker and the PWA first: npm run build
+  // Then run: npx wrangler dev --config wrangler.jsonc --port 8787
+  "name": "blue-book-sites",
+  "main": "apps/web/dist-worker/worker/index.js",
+  "compatibility_date": "2026-12-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "apps/web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blue-book-db",
+      "database_id": "00000000-0000-0000-0000-000000000000"
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "blue-book-files"
+    }
+  ]
+}

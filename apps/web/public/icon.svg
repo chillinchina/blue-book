@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Blue Book">
+  <rect width="512" height="512" rx="116" fill="#1f4bff"/>
+  <circle cx="392" cy="120" r="58" fill="#ffe45c"/>
+  <path d="M118 146c0-17 14-30 31-30h80c23 0 42 19 42 42v228c0 23-19 42-42 42h-80c-17 0-31-14-31-31V146z" fill="#fff8e8"/>
+  <path d="M394 146c0-17-14-30-31-30h-80c-23 0-42 19-42 42v228c0 23 19 42 42 42h80c17 0 31-14 31-31V146z" fill="#f4f1ea"/>
+  <path d="M271 158v228" stroke="#12151f" stroke-width="10" stroke-linecap="round"/>
+  <path d="M152 180h80M152 218h80M152 256h58M312 180h56M312 218h56M312 256h40" stroke="#1f4bff" stroke-width="14" stroke-linecap="round"/>
+  <path d="M332 96v72l22-18 22 18V96z" fill="#ff7a59" stroke="#12151f" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M152 324h82M312 300h48" stroke="#12151f" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+</svg>

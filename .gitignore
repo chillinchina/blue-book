@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+apps/web/dist/
+apps/web/dist-worker/
+freebuff-sites-build/
+.wrangler/
+.dev.vars
+*.tsbuildinfo
+
+# Local data: SQLite database, uploads, dev encryption key. Never commit these.
+/data/
+.env
+.env.*
+
+# Logs, test output, and local QA artifacts
+*.log
+test-results/
+playwright-report/
+qa-*.png
+/freebuff-sites-build/

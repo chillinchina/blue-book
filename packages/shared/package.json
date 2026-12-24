@@ -1,0 +1,14 @@
+{
+  "name": "@bluebook/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./food": "./src/food.ts",
+    "./scheduler": "./src/scheduler.ts",
+    "./grades": "./src/grades.ts",
+    "./schedule": "./src/schedule.ts",
+    "./citations": "./src/citations.ts"
+  }
+}
